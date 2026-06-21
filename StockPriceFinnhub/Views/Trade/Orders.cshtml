@@ -1,0 +1,82 @@
+﻿@model Orders
+
+@{
+    ViewBag.Title = "Orders";
+
+}
+<div class="flex">
+<div class="text-grey ml flex-1">
+    <span>Stocks</span>
+    <i class="fa-solid fa-caret-right"></i>
+    <span>Orders</span>
+</div>
+<div>
+    <a asp-action="OrdersPDF" asp-controller="Trade" class="btn btn-primary">Download PDF</a>
+</div>
+</div>
+
+<div class="flex">
+    <div class="flex-1">
+        <h2>Buy Orders</h2>
+        <div class="orders-list box">
+            @if (Model.buyOrders.Count !=0)
+            {
+                @foreach(var buyOrder in Model.buyOrders)
+                {
+                    
+                    OrderList order = new OrderList
+                    {
+                        ModelType = "Buy Orders",
+                        StockName = buyOrder.StockName,
+                        StockSymbol = buyOrder.StockSymbol
+                    ,
+                        Price = buyOrder.Price,
+                        DateAndTimeOfOrder = buyOrder.DateAndTimeOfOrder,
+                        Quantity = buyOrder.Quantity
+                    };
+                    @await Html.PartialAsync("_OrderListItem", order)
+
+                }
+            }
+            else
+            {
+                <div >
+                    <h3>Buy Orders Is Empty</h3>
+                </div>
+            }
+        </div>
+    </div>
+
+     <div class="flex-1">
+        <h2>Sell Orders</h2>
+        <div class="orders-list box">
+            @if (Model.sellOrders.Count != 0)
+            {
+                @foreach (var sellOrder in Model.sellOrders)
+                {
+                    OrderList order = new OrderList
+                    {
+                        ModelType = "Sell Orders",
+                        StockName = sellOrder.StockName,
+                        StockSymbol = sellOrder.StockSymbol
+                    ,
+                        Price = sellOrder.Price,
+                        DateAndTimeOfOrder = sellOrder.DateAndTimeOfOrder,
+                        Quantity = sellOrder.Quantity
+                    };
+                    @await Html.PartialAsync("_OrderListItem", order)
+                    
+                    
+                }
+            }
+            else
+            {
+                <div >
+                    <h3>Sell Orders Is Empty</h3>
+                </div>
+            }
+                
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Entities/Entities.csproj" />
+  <Project Path="IRepositoryContracts/RepositoryContracts.csproj" Id="c53c4658-c5a1-4919-9eff-31651d398f23" />
+  <Project Path="Repositories/Repositories.csproj" Id="6e9304df-ac62-4270-b25e-529b87584a72" />
+  <Project Path="ServiceContracts/ServiceContracts.csproj" />
+  <Project Path="Services/Services.csproj" Id="f13a02a2-7ae5-4719-b57b-aac1bec2804c" />
+  <Project Path="StockPriceFinnhub/StockPriceFinnhub.csproj" />
+  <Project Path="Tests/Tests.csproj" Id="ffc67237-353d-4c87-b2c6-4870da0782a8" />
+</Solution>

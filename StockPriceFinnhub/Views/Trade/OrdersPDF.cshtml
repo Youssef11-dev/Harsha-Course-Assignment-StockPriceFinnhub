@@ -1,0 +1,39 @@
+﻿@model IEnumerable<OrderViewModel>
+
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="@("http://" + Context.Request.Host.ToString() + "/StyleSheet.css")" />
+<div class="container">
+
+    <h1 class="text-left mb">Orders</h1>
+
+    <table class="table w-100">
+        <thead>
+            <tr>
+                <th>Date and Time</th>
+                <th>Stock</th>
+                <th>Order Type</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Trade Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.DateAndTime.ToString("dd MMMM yyyy hh:mm:ss tt")</td>
+                    <td>@order.Stock</td>
+                    <td>@order.OrderType</td>
+                    <td>@order.Quantity</td>
+                    <td>$ @order.Price</td>
+                    <td>@order.TradeAmount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

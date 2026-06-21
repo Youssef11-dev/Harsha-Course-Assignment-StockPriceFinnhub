@@ -1,0 +1,26 @@
+﻿@model OrderList
+<div >
+
+    
+
+    <div class="border-bottom pb mb">
+
+        <div class="mb">
+            <strong>@Model.StockName (@Model.StockSymbol)</strong>
+        </div>
+
+        <div class="text-grey mb">
+            @Model.Quantity shares at $@Model.Price
+        </div>
+
+        <div class="mb">
+            Trade Amount: <strong>$@((Model.Price *Model.Quantity)?.ToString("0.00"))</strong>
+        </div>
+
+        <div class="text-grey">
+            @(Model.DateAndTimeOfOrder?.ToString("dd MMMM yyyy hh:mm:ss tt"))
+        </div>
+
+    </div>
+
+</div>
