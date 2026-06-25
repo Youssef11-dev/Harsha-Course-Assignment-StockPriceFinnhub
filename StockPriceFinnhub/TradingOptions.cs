@@ -2,6 +2,7 @@
 {
     public class TradingOptions
     {
-        public string? DefaultStockSymbol { get; set; }
+        public int? DefaultOrderQuantity { get; set; }
+        public List<string> Top25PopularStocks { get; set; } = new List<string>();
     }
 }
